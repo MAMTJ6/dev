@@ -369,8 +369,8 @@
     "2026-12": {
       "infoJadual": {
         "tajukBulan": "BULAN DISEMBER 2026",
-        "tarikhKemasKini": "*Dikemaskini oleh Biro Dakwah pada 25/11/2026",
-        "kemaskiniMasa": "25/11/2026, 5:17 PTG"
+        "tarikhKemasKini": "*Dikemaskini oleh Biro Dakwah pada 29/11/2026",
+        "kemaskiniMasa": "30/11/2026, 5:43 PG"
       },
       "senaraiHari": [
         {
@@ -409,12 +409,7 @@
         {
           "date": "2026-12-04",
           "subuh": null,
-          "maghrib": {
-            "nama_penceramah": "Ustaz Nazir",
-            "tajuk_kuliah": "Mukhtasar Tanbih Al-Ghafilin",
-            "poster_url": "https://dev.mamtj6.com/kuliah/assets/poster-kuliah/1920X1080/12_11.-Ustaz-Nazir.jpg",
-            "square_url": null
-          },
+          "maghrib": null,
           "cuti_umum": null
         },
         {
@@ -491,7 +486,12 @@
         {
           "date": "2026-12-11",
           "subuh": null,
-          "maghrib": null,
+          "maghrib": {
+            "nama_penceramah": "Sdr Ahmad Syafiq Muhaimin",
+            "tajuk_kuliah": "Syamail Muhammadiah",
+            "poster_url": "https://dev.mamtj6.com/kuliah/assets/poster-kuliah/1920X1080/20_19.-Sdr.-Syafiq.jpg",
+            "square_url": null
+          },
           "cuti_umum": null
         },
         {
