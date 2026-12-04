@@ -3,33 +3,33 @@
     "perbelanjaan": {
       "tahunIni": {
         "tahun": 2026,
-        "jumlah": 138059.75
+        "jumlah": 151913.74
       },
       "tahunLepas": {
         "tahun": 2025,
         "jumlah": 77252.43
       },
       "bulanIni": {
-        "bulan": "NOV",
+        "bulan": "DIS",
         "jumlah": 0
       },
       "bulanLepas": {
-        "bulan": "OKT",
-        "jumlah": 15565.3
+        "bulan": "NOV",
+        "jumlah": 13853.99
       }
     }
   },
   "paparanBulanIni": {
     "Tahun": 2026,
-    "Bulan": "NOV",
+    "Bulan": "DIS",
     "Jumlah": 0,
-    "JumlahKumulatif": 138059.75
+    "JumlahKumulatif": 151913.74
   },
   "paparanBulanLepas": {
     "Tahun": 2026,
-    "Bulan": "OKT",
-    "Jumlah": 15565.3,
-    "JumlahKumulatif": 138059.75
+    "Bulan": "NOV",
+    "Jumlah": 13853.99,
+    "JumlahKumulatif": 151913.74
   },
   "graf": {
     "2025": {
@@ -104,7 +104,7 @@
         15282.25,
         11548.7,
         15565.3,
-        0,
+        13853.99,
         0
       ],
       "dataKumulatif": [
@@ -118,10 +118,10 @@
         110945.75,
         122494.45,
         138059.75,
-        138059.75,
-        138059.75
+        151913.74,
+        151913.74
       ]
     }
   },
-  "tarikhKemaskini": "2026-11-01T04:33:23.284Z"
+  "tarikhKemaskini": "2026-12-04T23:57:53.752Z"
 }
