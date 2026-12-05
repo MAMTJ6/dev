@@ -1046,6 +1046,64 @@ body.no-scroll {
         border-color: #15803d;
     }
 
+    /* ---- Share action row: [Tukar Susunan] [Kongsi v] ---- */
+    .share-row {
+        display: flex;
+        gap: 0.5rem;
+        margin: 0 0 0.6rem;
+    }
+
+    .share-row .swap-session-toggle,
+    .share-row .share-btn.share-toggle {
+        margin: 0;
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+    }
+
+    .share-btn.share-toggle {
+        background: transparent;
+        border: 1.5px solid #bbf7d0;
+        color: #16a34a;
+    }
+
+    .share-btn.share-toggle:hover,
+    .share-btn.share-toggle[aria-expanded="true"] {
+        background-color: #f0fdf4;
+        border-color: #16a34a;
+    }
+
+    /* ---- Expandable share menu ---- */
+    .share-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin: 0 0 0.6rem;
+        padding: 0.6rem;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 10px;
+        background: #f8fafc;
+    }
+
+    /* Required: author-origin display:flex above beats the browser's own
+       [hidden] UA rule at equal specificity, so without this the menu
+       renders open by default (same trap as .poster-lightbox[hidden]). */
+    .share-menu[hidden] {
+        display: none;
+    }
+
+    .share-menu-row {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .share-menu-row .share-btn,
+    .share-menu .share-btn.share-both {
+        margin: 0;
+        flex: 1;
+        min-width: 0;
+    }
+
     /* ---- Monthly card list ---- */
     #mobile-card-list {
         padding: 0 1rem;

@@ -496,9 +496,32 @@ async function shareViaWhatsApp(text) {
     window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
 }
 
-function shareSingleLabel(type) {
-    return type === 'subuh' ? 'Kongsi Subuh via WhatsApp' : 'Kongsi Maghrib via WhatsApp';
+function shareSlotLabel(type) {
+    return type === 'subuh' ? 'Subuh' : 'Maghrib';
 }
+
+// Pure HTML builders (no DOM reads) so the row/menu variants can be
+// unit-checked without a browser: both-session, single-session, empty.
+function buildShareMenuHtml(targetData, bothSessions) {
+    if (!targetData || (!targetData.subuh && !targetData.maghrib)) return '';
+    const singles = ['subuh', 'maghrib']
+        .filter(s => targetData[s])
+        .map(s => `<button type="button" class="share-btn share-single" data-share-slot="${s}" aria-label="Kongsi kuliah ${shareSlotLabel(s)} ke WhatsApp">Kongsi ${shareSlotLabel(s)} Sahaja</button>`)
+        .join('');
+    const both = bothSessions
+        ? `<button type="button" class="share-btn share-both" data-share-both aria-label="Kongsi kuliah Subuh dan Maghrib ke WhatsApp">Kongsi Subuh &amp; Maghrib</button>`
+        : '';
+    const row = singles ? `<div class="share-menu-row">${singles}</div>` : '';
+    return `<div class="share-menu" data-share-menu hidden>${row}${both}</div>`;
+}
+
+function buildShareRowHtml(swapToggleHtml, hasSession) {
+    if (!hasSession) return '';
+    const toggle = `<button type="button" class="share-btn share-toggle" data-share-toggle aria-expanded="false" aria-label="Buka pilihan kongsi ke WhatsApp">📲 Kongsi ▾</button>`;
+    return `<div class="share-row">${swapToggleHtml}${toggle}</div>`;
+}
+
+let shareDismissWired = false; // one document-level closer for the menu (see renderTodayCard)
 
 async function renderTodayCard(senaraiHari, selectedDate = null) {
     const todayContainer = document.getElementById('today-kuliah-card');
@@ -534,11 +557,9 @@ async function renderTodayCard(senaraiHari, selectedDate = null) {
 
         const subuhHtml = targetData.subuh
             ? createMobileLectureBlock('Subuh', targetData.subuh) + buildPosterHtml('subuh', targetData.subuh)
-                + `<button type="button" class="share-btn share-single" data-share-slot="subuh" aria-label="Kongsi kuliah Subuh ke WhatsApp">📲 ${shareSingleLabel('subuh')}</button>`
             : '';
         const maghribHtml = targetData.maghrib
             ? createMobileLectureBlock('Maghrib', targetData.maghrib) + buildPosterHtml('maghrib', targetData.maghrib)
-                + `<button type="button" class="share-btn share-single" data-share-slot="maghrib" aria-label="Kongsi kuliah Maghrib ke WhatsApp">📲 ${shareSingleLabel('maghrib')}</button>`
             : '';
 
         cardBody = (swapSessionOrder && bothSessions) ? (maghribHtml + subuhHtml) : (subuhHtml + maghribHtml);
@@ -553,12 +574,12 @@ async function renderTodayCard(senaraiHari, selectedDate = null) {
         ? `<span class="mobile-holiday-label">${escapeHtml(targetData.cuti_umum)}</span>` : '';
 
     const swapToggleHtml = bothSessions
-        ? `<button type="button" class="swap-session-toggle" aria-label="Tukar susunan paparan Subuh dan Maghrib">⇅ Tukar Susunan Subuh/Maghrib</button>`
+        ? `<button type="button" class="swap-session-toggle" aria-label="Tukar susunan paparan Subuh dan Maghrib">⇅ Tukar Susunan</button>`
         : '';
 
-    const shareBothHtml = bothSessions
-        ? `<button type="button" class="share-btn share-both" data-share-both aria-label="Kongsi kuliah Subuh dan Maghrib ke WhatsApp">📲 Kongsi Subuh + Maghrib via WhatsApp</button>`
-        : '';
+    const hasSession = !!(targetData && (targetData.subuh || targetData.maghrib));
+    const shareRowHtml = buildShareRowHtml(swapToggleHtml, hasSession);
+    const shareMenuHtml = buildShareMenuHtml(targetData, bothSessions);
 
     todayContainer.innerHTML = `
         <div class="today-card-top-bar"></div>
@@ -575,8 +596,8 @@ async function renderTodayCard(senaraiHari, selectedDate = null) {
             ${holidayHtml}
         </div>
         <div class="today-card-body">${cardBody}</div>
-        ${swapToggleHtml}
-        ${shareBothHtml}`;
+        ${shareRowHtml}
+        ${shareMenuHtml}`;
 
     todayContainer.querySelector('.day-select').addEventListener('change', async function () {
         await renderTodayCard(cachedSenaraiHari, this.value);
@@ -590,10 +611,47 @@ async function renderTodayCard(senaraiHari, selectedDate = null) {
         });
     }
 
+    const shareToggle = todayContainer.querySelector('[data-share-toggle]');
+    const shareMenu = todayContainer.querySelector('[data-share-menu]');
+
+    function closeShareMenu() {
+        if (shareMenu) shareMenu.hidden = true;
+        if (shareToggle) shareToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    if (shareToggle && shareMenu) {
+        shareToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const willOpen = shareMenu.hidden;
+            shareMenu.hidden = !willOpen;
+            shareToggle.setAttribute('aria-expanded', String(willOpen));
+        });
+        // Clicks inside the menu (including option buttons below) must not
+        // bubble up to the document-level closer.
+        shareMenu.addEventListener('click', (e) => e.stopPropagation());
+    }
+
+    // One document-level closer for all renders (guarded: renderTodayCard
+    // re-runs on every day-select/swap, but this must attach only once).
+    if (!shareDismissWired) {
+        shareDismissWired = true;
+        document.addEventListener('click', () => {
+            document.querySelectorAll('[data-share-menu]').forEach(m => { m.hidden = true; });
+            document.querySelectorAll('[data-share-toggle]').forEach(t => t.setAttribute('aria-expanded', 'false'));
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('[data-share-menu]').forEach(m => { m.hidden = true; });
+                document.querySelectorAll('[data-share-toggle]').forEach(t => t.setAttribute('aria-expanded', 'false'));
+            }
+        });
+    }
+
     todayContainer.querySelectorAll('[data-share-slot]').forEach(btn => {
         btn.addEventListener('click', () => {
             const slot = btn.getAttribute('data-share-slot');
             if (!targetData || !targetData[slot]) return;
+            closeShareMenu();
             shareViaWhatsApp(buildShareText(targetData, targetDate, [slot]));
         });
     });
@@ -603,6 +661,7 @@ async function renderTodayCard(senaraiHari, selectedDate = null) {
         bothBtn.addEventListener('click', () => {
             // Follow the on-screen order so what AJK shares matches what they see.
             const order = (swapSessionOrder && bothSessions) ? ['maghrib', 'subuh'] : ['subuh', 'maghrib'];
+            closeShareMenu();
             shareViaWhatsApp(buildShareText(targetData, targetDate, order.filter(s => targetData[s])));
         });
     }
