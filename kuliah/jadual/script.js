@@ -428,6 +428,87 @@ function initPosterLightbox() {
     });
 }
 
+/* ---------------------------------------------------------
+   WhatsApp text share (Stage A — text only, no image)
+   --------------------------------------------------------- */
+// Reads the Hijri line at click time (not render time) because
+// loadHijriDate() fills it in async after the card renders.
+function getShareHeaderLines(targetDate, targetData) {
+    const daysInMalay = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+    const greg = `${daysInMalay[targetDate.getDay()]}, ${targetDate.getDate()} ${MONTH_NAMES[targetDate.getMonth()]} ${targetDate.getFullYear()}`;
+    const hijriEl = document.getElementById('today-date-hijri');
+    let hijri = hijriEl ? hijriEl.textContent.trim() : '';
+    if (hijriEl && hijriEl.classList.contains('hijri-loading')) hijri = '';
+    return { greg, hijri, cuti: targetData?.cuti_umum || '' };
+}
+
+function formatShareSession(type, session) {
+    // Emoji status under live test (2026-12-05): renders on some
+    // devices/apps, tofu on others — see changelog entry. The ?share=wa
+    // production comparison decides whether they stay.
+    const emoji = type === 'subuh' ? '🌅' : '🌙';
+    const label = type === 'subuh' ? 'SUBUH' : 'MAGHRIB';
+    if (session.pending) {
+        const khasSuffix = session.khas ? ' KHAS' : '';
+        return `${emoji} *${label}${khasSuffix}*\nAkan Diumumkan`;
+    }
+    if (session.nama_penceramah && session.nama_penceramah.indexOf('Yasiin') !== -1) {
+        return `${emoji} *${label}*\nBACAAN YASIIN & TAHLIL`;
+    }
+    const title = session.khas
+        ? (type === 'subuh' ? 'KULIAH SUBUH KHAS' : 'KULIAH MAGHRIB KHAS')
+        : label;
+    let out = `${emoji} *${title}*\n${session.nama_penceramah}\n${session.tajuk_kuliah}`;
+    if (session.ditangguhkan) out += `\n⚠️ *DITANGGUHKAN*`;
+    return out;
+}
+
+function buildShareText(targetData, targetDate, slots) {
+    const { greg, hijri, cuti } = getShareHeaderLines(targetDate, targetData);
+    const scope = slots.length > 1
+        ? 'Subuh & Maghrib'
+        : (slots[0] === 'subuh' ? 'Subuh' : 'Maghrib');
+    let header = `MAMTJ6 - INFO\nJADUAL KULIAH (MAGHRIB & SUBUH)\nwww.mamtj6.com\n\n🕌 *Kuliah ${scope} — Masjid Al-Mukhlisin, Taman Jaya 6*\n📅 ${greg}`;
+    if (hijri) header += `\n☪️ ${hijri}`;
+    if (cuti) header += `\n🌙 Cuti Umum: ${cuti}`;
+    const body = slots
+        .filter(s => targetData[s])
+        .map(s => formatShareSession(s, targetData[s]))
+        .join('\n\n');
+    return `${header}\n\n${body}\n\nSemua dijemput hadir.\nhttps://www.mamtj6.com/kuliah/info`;
+}
+
+async function shareViaWhatsApp(text) {
+    // System share sheet first (ACTION_SEND): lists every share target —
+    // regular WhatsApp included — unlike a wa.me link, which only reaches
+    // apps registered as link handlers (on some Xiaomi/HyperOS setups the
+    // Business + clone answer but regular WhatsApp never appears).
+    // DIAGNOSTIC OVERRIDE (temporary, re-added 2026-12-05): ?share=wa
+    // forces the wa.me link so both transports can be compared on
+    // identical text over production HTTPS (where navigator.share
+    // exists — all previous tofu sightings were LAN-only, i.e. wa.me
+    // fallback every time). Remove once the winner is confirmed.
+    let forceWa = false;
+    try {
+        forceWa = new URLSearchParams(window.location.search).get('share') === 'wa';
+    } catch (e) { /* ignore — fall through to sheet */ }
+    if (!forceWa && navigator.share) {
+        try {
+            await navigator.share({ text });
+            return;
+        } catch (e) {
+            // User cancelled the sheet (AbortError) or share failed —
+            // fall through to the wa.me link rather than doing nothing.
+            if (e && e.name === 'AbortError') return;
+        }
+    }
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+}
+
+function shareSingleLabel(type) {
+    return type === 'subuh' ? 'Kongsi Subuh via WhatsApp' : 'Kongsi Maghrib via WhatsApp';
+}
+
 async function renderTodayCard(senaraiHari, selectedDate = null) {
     const todayContainer = document.getElementById('today-kuliah-card');
     if (!todayContainer) return;
@@ -462,9 +543,11 @@ async function renderTodayCard(senaraiHari, selectedDate = null) {
 
         const subuhHtml = targetData.subuh
             ? createMobileLectureBlock('Subuh', targetData.subuh) + buildPosterHtml('subuh', targetData.subuh)
+                + `<button type="button" class="share-btn share-single" data-share-slot="subuh" aria-label="Kongsi kuliah Subuh ke WhatsApp">📲 ${shareSingleLabel('subuh')}</button>`
             : '';
         const maghribHtml = targetData.maghrib
             ? createMobileLectureBlock('Maghrib', targetData.maghrib) + buildPosterHtml('maghrib', targetData.maghrib)
+                + `<button type="button" class="share-btn share-single" data-share-slot="maghrib" aria-label="Kongsi kuliah Maghrib ke WhatsApp">📲 ${shareSingleLabel('maghrib')}</button>`
             : '';
 
         cardBody = (swapSessionOrder && bothSessions) ? (maghribHtml + subuhHtml) : (subuhHtml + maghribHtml);
@@ -482,6 +565,10 @@ async function renderTodayCard(senaraiHari, selectedDate = null) {
         ? `<button type="button" class="swap-session-toggle" aria-label="Tukar susunan paparan Subuh dan Maghrib">⇅ Tukar Susunan Subuh/Maghrib</button>`
         : '';
 
+    const shareBothHtml = bothSessions
+        ? `<button type="button" class="share-btn share-both" data-share-both aria-label="Kongsi kuliah Subuh dan Maghrib ke WhatsApp">📲 Kongsi Subuh + Maghrib via WhatsApp</button>`
+        : '';
+
     todayContainer.innerHTML = `
         <div class="today-card-top-bar"></div>
         <div class="today-card-header">
@@ -497,7 +584,8 @@ async function renderTodayCard(senaraiHari, selectedDate = null) {
             ${holidayHtml}
         </div>
         <div class="today-card-body">${cardBody}</div>
-        ${swapToggleHtml}`;
+        ${swapToggleHtml}
+        ${shareBothHtml}`;
 
     todayContainer.querySelector('.day-select').addEventListener('change', async function () {
         await renderTodayCard(cachedSenaraiHari, this.value);
@@ -508,6 +596,23 @@ async function renderTodayCard(senaraiHari, selectedDate = null) {
         swapBtn.addEventListener('click', async () => {
             swapSessionOrder = !swapSessionOrder;
             await renderTodayCard(cachedSenaraiHari, targetDateString);
+        });
+    }
+
+    todayContainer.querySelectorAll('[data-share-slot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const slot = btn.getAttribute('data-share-slot');
+            if (!targetData || !targetData[slot]) return;
+            shareViaWhatsApp(buildShareText(targetData, targetDate, [slot]));
+        });
+    });
+
+    const bothBtn = todayContainer.querySelector('[data-share-both]');
+    if (bothBtn) {
+        bothBtn.addEventListener('click', () => {
+            // Follow the on-screen order so what AJK shares matches what they see.
+            const order = (swapSessionOrder && bothSessions) ? ['maghrib', 'subuh'] : ['subuh', 'maghrib'];
+            shareViaWhatsApp(buildShareText(targetData, targetDate, order.filter(s => targetData[s])));
         });
     }
 

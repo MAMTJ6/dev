@@ -1005,6 +1005,47 @@ body.no-scroll {
         background-color: #f0fdf4;
     }
 
+    /* ---- WhatsApp text share (Stage A) ---- */
+    .share-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.55rem 1rem;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        transition: background-color 0.15s, border-color 0.15s;
+        margin: 0.5rem 0 0.6rem;
+    }
+
+    .share-btn.share-single {
+        background: transparent;
+        border: 1.5px solid #bbf7d0;
+        color: #16a34a;
+    }
+
+    .share-btn.share-single:hover {
+        background-color: #f0fdf4;
+        border-color: #16a34a;
+    }
+
+    .share-btn.share-both {
+        background: #16a34a;
+        border: 1.5px solid #16a34a;
+        color: #fff;
+    }
+
+    .share-btn.share-both:hover {
+        background: #15803d;
+        border-color: #15803d;
+    }
+
     /* ---- Monthly card list ---- */
     #mobile-card-list {
         padding: 0 1rem;
