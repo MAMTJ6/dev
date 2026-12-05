@@ -89,7 +89,7 @@ Opened mid-feature (post-compact) with two live-screenshot bugfixes to the alrea
 ## Current state (as of 2026-12-05, session 6)
 
 - **WhatsApp text share (Stage A) is shipped and user-accepted ("ok good")** — action row + expandable menu + sheet-first transport + emoji message, all on `main` with changelog entries. Single-session menu behavior is locked to option 1 (one-item menu, not direct-share). Emoji stays unless overturned by a same-app, hard-refreshed, production-HTTPS screenshot (see discoveries #19–#21 for why this bar exists).
-- **Stage B (poster-image sharing) is open and unscoped** — needs `navigator.share({files})` where supported + fallback design for iPhones/older browsers. Nothing built, no plan file.
+- **Stage B (poster-image sharing) is PARKED by explicit user decision (2026-12-05 wrap-up).** iPhone is the AJK device, and iOS Safari cannot file-share into WhatsApp from a webpage (no Level 2, no image URL param) — so the only honest designs are A (copy-caption + lightbox long-press save, tiny diff) or B (client canvas-composed single image incl. baked text, ~2–3× Stage A: hand-rolled wrap/scale, `document.fonts.ready`, tainted-canvas risk from absolute `dev.mamtj6.com` poster URLs, visual QA rounds). Parked before speccing; resume from this paragraph when unparked.
 - **`kuliah/README.md` deliberately untouched** — no URL changed; the `?share=wa` diagnostic param was removed before close, so no query to document.
 - **Watch item:** `kuliah/jadual/script.js` still has no version query, and mobile Chrome caches aggressively — every future "new feature doesn't appear" report on this page should start with hard-refresh/deploy-state, per discoveries #14 and #19.
 
