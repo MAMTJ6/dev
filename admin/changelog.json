@@ -3,7 +3,7 @@
     "date": "2026-12-05",
     "module": "Kuliah",
     "ringkasan": "Paparan jadual mudah alih kini ada butang “Kongsi via WhatsApp” — kongsi satu slot (Subuh/Maghrib) atau kedua-dua sekali sebagai mesej teks, ganti tangkapan skrin manual AJK.",
-    "detail": "kuliah/jadual/script.js (buildShareText/formatShareSession/shareViaWhatsApp — lembaran kongsi sistem dahulu via navigator.share supaya kedua-dua WhatsApp biasa + Business dipapar, fallback wa.me/?text= bila tiada; susunan ikut paparan termasuk swap, baca tarikh Hijri semasa klik, sokong pending/khas/ditangguhkan/Yasiin/cuti umum; emoji dikekalkan — laluan sheet atas HTTPS disahkan menghantar emoji utuh, tofu hanya pada laluan pautan wa.me; kepala mesej MAMTJ6-INFO/JADUAL KULIAH/www.mamtj6.com automatik) + butang .share-btn di style.css (mudah alih sahaja); teks sahaja — kongsi poster/imej (Stage B) belum dibuat."
+    "detail": "kuliah/jadual/script.js (buildShareText/formatShareSession/shareViaWhatsApp — lembaran kongsi sistem dahulu via navigator.share supaya kedua-dua WhatsApp biasa + Business dipapar, fallback wa.me/?text= bila tiada; susunan ikut paparan termasuk swap, baca tarikh Hijri semasa klik, sokong pending/khas/ditangguhkan/Yasiin/cuti umum; tajuk kuliah condong _italic_, tiada kepala MAMTJ6-INFO) + butang .share-btn di style.css (mudah alih sahaja); teks sahaja — kongsi poster/imej (Stage B) belum dibuat."
   },
   {
     "date": "2026-10-15",

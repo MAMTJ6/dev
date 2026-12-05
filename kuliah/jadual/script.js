@@ -458,7 +458,7 @@ function formatShareSession(type, session) {
     const title = session.khas
         ? (type === 'subuh' ? 'KULIAH SUBUH KHAS' : 'KULIAH MAGHRIB KHAS')
         : label;
-    let out = `${emoji} *${title}*\n${session.nama_penceramah}\n${session.tajuk_kuliah}`;
+    let out = `${emoji} *${title}*\n${session.nama_penceramah}\n_${session.tajuk_kuliah}_`;
     if (session.ditangguhkan) out += `\n⚠️ *DITANGGUHKAN*`;
     return out;
 }
@@ -468,7 +468,7 @@ function buildShareText(targetData, targetDate, slots) {
     const scope = slots.length > 1
         ? 'Subuh & Maghrib'
         : (slots[0] === 'subuh' ? 'Subuh' : 'Maghrib');
-    let header = `MAMTJ6 - INFO\nJADUAL KULIAH (MAGHRIB & SUBUH)\nwww.mamtj6.com\n\n🕌 *Kuliah ${scope} — Masjid Al-Mukhlisin, Taman Jaya 6*\n📅 ${greg}`;
+    let header = `🕌 *Kuliah ${scope} ( Masjid Al-Mukhlisin, Taman Jaya 6)*\n📅 ${greg}`;
     if (hijri) header += `\n☪️ ${hijri}`;
     if (cuti) header += `\n🌙 Cuti Umum: ${cuti}`;
     const body = slots
