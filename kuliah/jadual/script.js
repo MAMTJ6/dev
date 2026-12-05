@@ -443,9 +443,9 @@ function getShareHeaderLines(targetDate, targetData) {
 }
 
 function formatShareSession(type, session) {
-    // Emoji status under live test (2026-12-05): renders on some
-    // devices/apps, tofu on others — see changelog entry. The ?share=wa
-    // production comparison decides whether they stay.
+    // Emoji kekal: laluan lembaran kongsi atas HTTPS produksi
+    // menghantar emoji utuh (disahkan 2026-12-05); tofu sebelum ini
+    // berpunca daripada laluan pautan wa.me.
     const emoji = type === 'subuh' ? '🌅' : '🌙';
     const label = type === 'subuh' ? 'SUBUH' : 'MAGHRIB';
     if (session.pending) {
@@ -483,16 +483,7 @@ async function shareViaWhatsApp(text) {
     // regular WhatsApp included — unlike a wa.me link, which only reaches
     // apps registered as link handlers (on some Xiaomi/HyperOS setups the
     // Business + clone answer but regular WhatsApp never appears).
-    // DIAGNOSTIC OVERRIDE (temporary, re-added 2026-12-05): ?share=wa
-    // forces the wa.me link so both transports can be compared on
-    // identical text over production HTTPS (where navigator.share
-    // exists — all previous tofu sightings were LAN-only, i.e. wa.me
-    // fallback every time). Remove once the winner is confirmed.
-    let forceWa = false;
-    try {
-        forceWa = new URLSearchParams(window.location.search).get('share') === 'wa';
-    } catch (e) { /* ignore — fall through to sheet */ }
-    if (!forceWa && navigator.share) {
+    if (navigator.share) {
         try {
             await navigator.share({ text });
             return;
