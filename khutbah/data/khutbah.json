@@ -1,14 +1,23 @@
 {
   "current": {
-    "friday_date": "2026-10-09",
-    "source_url": "https://mufti.pahang.gov.my/khutbah/2026/09-oktober-2026m-27-rabiulakhir-1448h",
-    "siri_text": "MIMBAR JUMAAT SIRI 10 | 2026",
-    "title": "Kesihatan Mental",
-    "date_text": "09 OKTOBER 2026M | 27 RABIULAKHIR 1448H",
+    "friday_date": "2026-12-11",
+    "source_url": "https://mufti.pahang.gov.my/index.php/khutbah/2026/11-disember-2026m-01-rejab-1448h",
+    "siri_text": "MIMBAR JUMAAT SIRI 12 | 2026",
+    "title": "Menyempurnakan Amanah : Gratuiti Dan Qada Zakat",
+    "date_text": "11 DISEMBER 2026M | 01 REJAB 1448H",
     "main_text": null,
     "manual_override": false
   },
   "history": [
+    {
+      "friday_date": "2026-12-11",
+      "source_url": "https://mufti.pahang.gov.my/index.php/khutbah/2026/11-disember-2026m-01-rejab-1448h",
+      "siri_text": "MIMBAR JUMAAT SIRI 12 | 2026",
+      "title": "Menyempurnakan Amanah : Gratuiti Dan Qada Zakat",
+      "date_text": "11 DISEMBER 2026M | 01 REJAB 1448H",
+      "main_text": null,
+      "manual_override": false
+    },
     {
       "friday_date": "2026-12-04",
       "source_url": "https://mufti.pahang.gov.my/khutbah/2026/04-desember-2026m-24-jamadilakhir-1448h",
@@ -118,5 +127,5 @@
       "manual_override": true
     }
   ],
-  "updated_at": "2026-11-30T01:27:05.660Z"
+  "updated_at": "2026-12-07T01:27:01.406Z"
 }
