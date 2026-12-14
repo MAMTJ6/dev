@@ -1,14 +1,23 @@
 {
   "current": {
-    "friday_date": "2026-12-11",
-    "source_url": "https://mufti.pahang.gov.my/index.php/khutbah/2026/11-disember-2026m-01-rejab-1448h",
+    "friday_date": "2026-12-18",
+    "source_url": "https://mufti.pahang.gov.my/index.php/khutbah/2026/18-disember-2026m-08-rejab-1448h",
     "siri_text": "MIMBAR JUMAAT SIRI 12 | 2026",
-    "title": "Menyempurnakan Amanah : Gratuiti Dan Qada Zakat",
-    "date_text": "11 DISEMBER 2026M | 01 REJAB 1448H",
+    "title": "Adab Majlis Perkahwinan",
+    "date_text": "18 DISEMBER 2026M | 08 REJAB 1448H",
     "main_text": null,
     "manual_override": false
   },
   "history": [
+    {
+      "friday_date": "2026-12-18",
+      "source_url": "https://mufti.pahang.gov.my/index.php/khutbah/2026/18-disember-2026m-08-rejab-1448h",
+      "siri_text": "MIMBAR JUMAAT SIRI 12 | 2026",
+      "title": "Adab Majlis Perkahwinan",
+      "date_text": "18 DISEMBER 2026M | 08 REJAB 1448H",
+      "main_text": null,
+      "manual_override": false
+    },
     {
       "friday_date": "2026-12-11",
       "source_url": "https://mufti.pahang.gov.my/index.php/khutbah/2026/11-disember-2026m-01-rejab-1448h",
@@ -127,5 +136,5 @@
       "manual_override": true
     }
   ],
-  "updated_at": "2026-12-07T01:27:01.406Z"
+  "updated_at": "2026-12-14T01:27:05.143Z"
 }
