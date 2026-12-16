@@ -3,8 +3,8 @@
     "2026-12": {
       "infoJadual": {
         "tajukBulan": "BULAN DISEMBER 2026",
-        "tarikhKemasKini": "*Dikemaskini oleh Biro Dakwah pada 9/12/2026",
-        "kemaskiniMasa": "9/12/2026, 1:49 PTG"
+        "tarikhKemasKini": "*Dikemaskini oleh Biro Dakwah pada 16/12/2026",
+        "kemaskiniMasa": "16/12/2026, 9:01 PG"
       },
       "senaraiHari": [
         {
@@ -179,7 +179,8 @@
             "nama_penceramah": "Ustaz Hairul Azam",
             "tajuk_kuliah": "Tadabbur ayat-ayat Surah Al-Baqarah",
             "poster_url": "https://dev.mamtj6.com/kuliah/assets/poster-kuliah/1920X1080/07_6.-Ustaz-Hairul-Azam.jpg",
-            "square_url": null
+            "square_url": null,
+            "ditangguhkan": true
           },
           "cuti_umum": null
         },
