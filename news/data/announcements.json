@@ -51,6 +51,15 @@
       "start_at": "2026-11-03T00:00",
       "end_at": "2026-11-12T22:00",
       "enabled": true
+    },
+    {
+      "title": "Tabung Ihya Ramadan 1448H / 2027",
+      "heading": "Pengumuman",
+      "text": "Tabung kutipan dana persediaan Ramadan 1448H / 2027 telah disediakan di sebelah kiri pintu masuk utama. Semoga infaq anda diberkati.",
+      "image_url": "https://nhppzgsxfvrpkpgabybi.supabase.co/storage/v1/object/public/announcements/1797689740597-IMG_3510.jpeg",
+      "start_at": "2026-12-19T22:13",
+      "end_at": "2027-02-07T22:14",
+      "enabled": true
     }
   ]
 }
