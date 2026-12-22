@@ -350,6 +350,108 @@
           "cuti_umum": null
         }
       ]
+    },
+    "2027-01": {
+      "infoJadual": {
+        "tajukBulan": "BULAN JANUARI 2027",
+        "tarikhKemasKini": "*Dikemaskini oleh Biro Dakwah pada 22/12/2026",
+        "kemaskiniMasa": "22/12/2026, 10:49 PTG"
+      },
+      "senaraiHari": [
+        {
+          "date": "2027-01-01",
+          "subuh": null,
+          "maghrib": {
+            "nama_penceramah": "Ustaz Nazir",
+            "tajuk_kuliah": "Mukhtasar Tanbih Al-Ghafilin",
+            "poster_url": "https://dev.mamtj6.com/kuliah/assets/poster-kuliah/1920X1080/12_11.-Ustaz-Nazir.jpg",
+            "square_url": null
+          },
+          "cuti_umum": null
+        },
+        {
+          "date": "2027-01-02",
+          "subuh": {
+            "nama_penceramah": "Ustaz Badrul Hisham",
+            "tajuk_kuliah": "Ziarah Ke Alam Barzakh",
+            "poster_url": "/kuliah/assets/poster-kuliah/14-ust-badrul-1789184625268.jpg",
+            "square_url": null
+          },
+          "maghrib": null,
+          "cuti_umum": null
+        },
+        {
+          "date": "2027-01-03",
+          "subuh": {
+            "nama_penceramah": "Ustaz Badrul Hisham",
+            "tajuk_kuliah": "Ziarah Ke Alam Barzakh",
+            "poster_url": "/kuliah/assets/poster-kuliah/14-ust-badrul-1789184625268.jpg",
+            "square_url": null
+          },
+          "maghrib": {
+            "nama_penceramah": "Ustaz Amir",
+            "tajuk_kuliah": "a. Kitab Fekah : Syarah Safinah An-Naja; b. Kitab Tasawuf",
+            "poster_url": "https://dev.mamtj6.com/kuliah/assets/poster-kuliah/1920X1080/17_16.-Ustaz-Amir.jpg",
+            "square_url": null
+          },
+          "cuti_umum": null
+        },
+        {
+          "date": "2027-01-04",
+          "subuh": null,
+          "maghrib": {
+            "nama_penceramah": "Ustaz Hisyamuddin",
+            "tajuk_kuliah": "Nasihat Agama dan Wasiat Iman",
+            "poster_url": "https://dev.mamtj6.com/kuliah/assets/poster-kuliah/1920X1080/03_2.-Ustaz-Hisyamuddin.jpg",
+            "square_url": null
+          },
+          "cuti_umum": null
+        },
+        {
+          "date": "2027-01-05",
+          "subuh": null,
+          "maghrib": {
+            "nama_penceramah": "Ustaz Shahruwardi",
+            "tajuk_kuliah": "Tuhfah Ar-Raghibin",
+            "poster_url": "https://dev.mamtj6.com/kuliah/assets/poster-kuliah/1920X1080/04_3.-Ust-Shahruwardi.jpg",
+            "square_url": null
+          },
+          "cuti_umum": null
+        },
+        {
+          "date": "2027-01-06",
+          "subuh": null,
+          "maghrib": {
+            "nama_penceramah": "Ustaz Hairul Azam",
+            "tajuk_kuliah": "Tadabbur ayat-ayat Surah Al-Baqarah",
+            "poster_url": "https://dev.mamtj6.com/kuliah/assets/poster-kuliah/1920X1080/07_6.-Ustaz-Hairul-Azam.jpg",
+            "square_url": null
+          },
+          "cuti_umum": null
+        },
+        {
+          "date": "2027-01-07",
+          "subuh": null,
+          "maghrib": {
+            "nama_penceramah": "Ustaz Mohd Firdaus Azmy",
+            "tajuk_kuliah": "Tadabbur ayat-ayat Surah Al-Anfal",
+            "poster_url": "https://dev.mamtj6.com/kuliah/assets/poster-kuliah/1920X1080/09_8.-Ustaz-Mohd-Firdaus-Azmy.jpg",
+            "square_url": null
+          },
+          "cuti_umum": null
+        },
+        {
+          "date": "2027-01-08",
+          "subuh": null,
+          "maghrib": {
+            "nama_penceramah": "Ustaz Muhammad Fathmi",
+            "tajuk_kuliah": "Syarah Hadis 40 Imam Nawawi",
+            "poster_url": "https://dev.mamtj6.com/kuliah/assets/poster-kuliah/1920X1080/11_10.-Ustaz-Fathmi.jpg",
+            "square_url": null
+          },
+          "cuti_umum": null
+        }
+      ]
     }
   }
 }
