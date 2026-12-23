@@ -2,7 +2,7 @@
   "projek": {
     "NamaProjek": "Projek Perolehan Tanah Perkuburan Kariah Masjid Al-Mukhlisin, Taman Jaya 6",
     "SasaranKutipan": 200000,
-    "JumlahTerkumpul": 43417,
+    "JumlahTerkumpul": 44159,
     "Peratusan": 22
   },
   "paparanHarian": [
@@ -90,7 +90,12 @@
       "tarikh": "2026-12-15",
       "jumlah": 853,
       "keterangan": "Kutipan Tabung Fizikal (11/12/2026)"
+    },
+    {
+      "tarikh": "2026-12-23",
+      "jumlah": 742,
+      "keterangan": "Kutipan Tabung Fizikal (18/12/2026)"
     }
   ],
-  "tarikhKemaskini": "2026-12-15T04:44:17.556Z"
+  "tarikhKemaskini": "2026-12-23T02:39:10.920Z"
 }
