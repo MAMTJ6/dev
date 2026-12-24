@@ -60,6 +60,15 @@
       "start_at": "2026-12-19T22:13",
       "end_at": "2027-02-08T22:14",
       "enabled": true
+    },
+    {
+      "title": "Tabung Kutipan Dana Projek",
+      "heading": "Perolehan Tanah Kubur kariah Masjid Al-Mukhlisin",
+      "text": "Sumbangan boleh disalurkan terus ke akaun projek ini di Wakaf Pahang.\nTabung kutipan juga disediakan disebelah pintu masuk ruang solat utama.",
+      "image_url": "https://nhppzgsxfvrpkpgabybi.supabase.co/storage/v1/object/public/announcements/1798107140024-ae374c3f-cb60-40a9-b4b5-ceb684b7400b.jpeg",
+      "start_at": "2026-12-24T18:11",
+      "end_at": "2027-12-24T18:11",
+      "enabled": true
     }
   ]
 }
