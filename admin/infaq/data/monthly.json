@@ -3,7 +3,7 @@
     "kutipan": {
       "bulanIni": {
         "bulan": "DIS",
-        "jumlah": 5010
+        "jumlah": 6407
       },
       "bulanLepas": {
         "bulan": "NOV",
@@ -11,7 +11,7 @@
       },
       "tahunIni": {
         "tahun": 2026,
-        "jumlah": 106198.8
+        "jumlah": 107595.8
       },
       "tahunLepas": {
         "tahun": 2025,
@@ -25,9 +25,9 @@
     "Minggu1": 1917,
     "Minggu2": 1629,
     "Minggu3": 1464,
-    "Minggu4": 0,
+    "Minggu4": 1397,
     "Minggu5": 0,
-    "JumlahBulanan": 5010
+    "JumlahBulanan": 6407
   },
   "paparanBulanLepas": {
     "Tahun": 2026,
@@ -130,9 +130,9 @@
         6465,
         8618,
         7095,
-        5010
+        6407
       ]
     }
   },
-  "tarikhKemaskini": "2026-12-18T10:31:22.403Z"
+  "tarikhKemaskini": "2026-12-25T08:08:28.243Z"
 }
