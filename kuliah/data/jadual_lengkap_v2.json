@@ -4,7 +4,7 @@
       "infoJadual": {
         "tajukBulan": "BULAN DISEMBER 2026",
         "tarikhKemasKini": "*Dikemaskini oleh Biro Dakwah pada 26/12/2026",
-        "kemaskiniMasa": "26/12/2026, 6:16 PTG"
+        "kemaskiniMasa": "27/12/2026, 7:15 PG"
       },
       "senaraiHari": [
         {
@@ -308,7 +308,12 @@
         },
         {
           "date": "2026-12-27",
-          "subuh": null,
+          "subuh": {
+            "nama_penceramah": "Ustaz Badrul Hisham",
+            "tajuk_kuliah": "Ziarah Ke Alam Barzakh",
+            "poster_url": "/kuliah/assets/poster-kuliah/14-ust-badrul-1789184625268.jpg",
+            "square_url": null
+          },
           "maghrib": {
             "nama_penceramah": "Sdr Ahmad Syafiq Muhaimin",
             "tajuk_kuliah": "Syamail Muhammadiah",
