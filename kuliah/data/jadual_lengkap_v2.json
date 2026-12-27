@@ -361,7 +361,7 @@
       "infoJadual": {
         "tajukBulan": "BULAN JANUARI 2027",
         "tarikhKemasKini": "*Dikemaskini oleh Biro Dakwah pada 27/12/2026",
-        "kemaskiniMasa": "27/12/2026, 3:58 PTG"
+        "kemaskiniMasa": "27/12/2026, 4:32 PTG"
       },
       "senaraiHari": [
         {
@@ -383,7 +383,12 @@
             "poster_url": "/kuliah/assets/poster-kuliah/14-ust-badrul-1789184625268.jpg",
             "square_url": null
           },
-          "maghrib": null,
+          "maghrib": {
+            "nama_penceramah": "Ustaz Mohd Firdaus Azmy",
+            "tajuk_kuliah": "Tadabbur ayat-ayat Surah Al-Anfal",
+            "poster_url": "https://dev.mamtj6.com/kuliah/assets/poster-kuliah/1920X1080/09_8.-Ustaz-Mohd-Firdaus-Azmy.jpg",
+            "square_url": null
+          },
           "cuti_umum": null
         },
         {
@@ -439,9 +444,9 @@
           "date": "2027-01-07",
           "subuh": null,
           "maghrib": {
-            "nama_penceramah": "Ustaz Mohd Firdaus Azmy",
-            "tajuk_kuliah": "Tadabbur ayat-ayat Surah Al-Anfal",
-            "poster_url": "https://dev.mamtj6.com/kuliah/assets/poster-kuliah/1920X1080/09_8.-Ustaz-Mohd-Firdaus-Azmy.jpg",
+            "nama_penceramah": "Bacaan Yasiin & Tahlil",
+            "tajuk_kuliah": null,
+            "poster_url": "https://dev.mamtj6.com/kuliah/assets/poster-kuliah/1920X1080/01_0.-bacaan-yasin.png",
             "square_url": null
           },
           "cuti_umum": null
