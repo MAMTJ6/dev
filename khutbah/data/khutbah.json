@@ -10,6 +10,15 @@
   },
   "history": [
     {
+      "friday_date": "2027-01-01",
+      "source_url": "https://mufti.pahang.gov.my/khutbah/2027/01-januari-2027m-22-rejab-1448h",
+      "siri_text": "MIMBAR JUMAAT SIRI 1 | 2027",
+      "title": null,
+      "date_text": null,
+      "main_text": null,
+      "manual_override": false
+    },
+    {
       "friday_date": "2026-12-25",
       "source_url": "https://mufti.pahang.gov.my/khutbah/2026/25-desember-2026m-15-rejab-1448h",
       "siri_text": "MIMBAR JUMAAT SIRI 12 | 2026",
@@ -145,5 +154,5 @@
       "manual_override": true
     }
   ],
-  "updated_at": "2026-12-21T01:27:06.746Z"
+  "updated_at": "2026-12-28T01:27:05.216Z"
 }
