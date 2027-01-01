@@ -2,34 +2,34 @@
   "ringkasan": {
     "perbelanjaan": {
       "tahunIni": {
-        "tahun": 2026,
-        "jumlah": 151913.74
+        "tahun": 2027,
+        "jumlah": 0
       },
       "tahunLepas": {
-        "tahun": 2025,
-        "jumlah": 77252.43
+        "tahun": 2026,
+        "jumlah": 165000.53999999998
       },
       "bulanIni": {
-        "bulan": "DIS",
+        "bulan": "JAN",
         "jumlah": 0
       },
       "bulanLepas": {
-        "bulan": "NOV",
-        "jumlah": 13853.99
+        "bulan": "DIS",
+        "jumlah": 13086.8
       }
     }
   },
   "paparanBulanIni": {
-    "Tahun": 2026,
-    "Bulan": "DIS",
+    "Tahun": 2027,
+    "Bulan": "JAN",
     "Jumlah": 0,
-    "JumlahKumulatif": 151913.74
+    "JumlahKumulatif": 0
   },
   "paparanBulanLepas": {
     "Tahun": 2026,
-    "Bulan": "NOV",
-    "Jumlah": 13853.99,
-    "JumlahKumulatif": 151913.74
+    "Bulan": "DIS",
+    "Jumlah": 13086.8,
+    "JumlahKumulatif": 165000.53999999998
   },
   "graf": {
     "2025": {
@@ -105,7 +105,7 @@
         11548.7,
         15565.3,
         13853.99,
-        0
+        13086.8
       ],
       "dataKumulatif": [
         12613.15,
@@ -119,9 +119,54 @@
         122494.45,
         138059.75,
         151913.74,
-        151913.74
+        165000.53999999998
+      ]
+    },
+    "2027": {
+      "tahun": "2027",
+      "labels": [
+        "JAN",
+        "FEB",
+        "MAC",
+        "APR",
+        "MEI",
+        "JUN",
+        "JUL",
+        "OGO",
+        "SEP",
+        "OKT",
+        "NOV",
+        "DIS"
+      ],
+      "data": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dataKumulatif": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
       ]
     }
   },
-  "tarikhKemaskini": "2026-12-04T23:57:53.752Z"
+  "tarikhKemaskini": "2027-01-01T10:43:47.468Z"
 }
