@@ -2,24 +2,34 @@
   "ringkasan": {
     "kutipan": {
       "bulanIni": {
+        "bulan": "JAN",
+        "jumlah": 1723
+      },
+      "bulanLepas": {
         "bulan": "DIS",
         "jumlah": 6407
       },
-      "bulanLepas": {
-        "bulan": "NOV",
-        "jumlah": 7095
-      },
       "tahunIni": {
-        "tahun": 2026,
-        "jumlah": 107595.8
+        "tahun": 2027,
+        "jumlah": 1723
       },
       "tahunLepas": {
-        "tahun": 2025,
-        "jumlah": 105533
+        "tahun": 2026,
+        "jumlah": 107595.8
       }
     }
   },
   "paparanBulanIni": {
+    "Tahun": 2027,
+    "Bulan": "JAN",
+    "Minggu1": 1723,
+    "Minggu2": 0,
+    "Minggu3": 0,
+    "Minggu4": 0,
+    "Minggu5": 0,
+    "JumlahBulanan": 1723
+  },
+  "paparanBulanLepas": {
     "Tahun": 2026,
     "Bulan": "DIS",
     "Minggu1": 1917,
@@ -28,16 +38,6 @@
     "Minggu4": 1397,
     "Minggu5": 0,
     "JumlahBulanan": 6407
-  },
-  "paparanBulanLepas": {
-    "Tahun": 2026,
-    "Bulan": "NOV",
-    "Minggu1": 1888,
-    "Minggu2": 1642,
-    "Minggu3": 1882,
-    "Minggu4": 1683,
-    "Minggu5": 0,
-    "JumlahBulanan": 7095
   },
   "graf": {
     "2024": {
@@ -132,7 +132,38 @@
         7095,
         6407
       ]
+    },
+    "2027": {
+      "tahun": "2027",
+      "labels": [
+        "JAN",
+        "FEB",
+        "MAC",
+        "APR",
+        "MEI",
+        "JUN",
+        "JUL",
+        "OGO",
+        "SEP",
+        "OKT",
+        "NOV",
+        "DIS"
+      ],
+      "data": [
+        1723,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
     }
   },
-  "tarikhKemaskini": "2026-12-25T08:08:28.243Z"
+  "tarikhKemaskini": "2027-01-01T08:49:19.499Z"
 }
